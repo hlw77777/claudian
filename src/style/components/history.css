@@ -1016,6 +1016,14 @@ body.theme-dark .claudian-session-metadata-popover {
   overflow: hidden;
   inset-inline-start: 0;
   inset-inline-end: 0;
+  /*
+   * Both insets anchor the panel to the full-width input footer, so on a wide
+   * single-pane view the panel would stretch across the whole window. Cap it
+   * (overridable var) and center it over the composer; the 100% floor keeps
+   * narrow panes at their previous full width.
+   */
+  max-width: min(var(--claudian-history-menu-max-width, 560px), 100%);
+  margin-inline: auto;
 }
 
 body.theme-dark .claudian-nav-dropup-menu {
